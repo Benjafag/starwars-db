@@ -73,44 +73,58 @@ VALUES ('Desconocida', NULL, NULL, NULL, NULL, NULL);
 -- (Usamos subqueries en cada INSERT para no hardcodear ids)
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Anakin Skywalker','Masculino',1,'Jedi elegido; cae al Lado Oscuro y se convierte en Darth Vader.',
+SELECT 'Anakin Skywalker','Masculino',1,'Anakin Skywalker fue un prodigioso Jedi cuya vida estuvo marcada por la profecía, el miedo a la pérdida y una lucha constante entre la luz y la oscuridad. Descubierto como esclavo en Tatooine por Qui-Gon Jinn, fue llevado ante el Consejo Jedi debido a su conexión sin precedentes con la Fuerza. Su talento natural lo convirtió rápidamente en uno de los guerreros más poderosos de la Orden, pero su carácter impulsivo y su dificultad para aceptar las normas Jedi generaron tensión con sus maestros.
+
+Durante las Guerras Clon se convirtió en un héroe de la República, pero también comenzó a cuestionar profundamente a la Orden Jedi. Manipulado por el Canciller Palpatine y atormentado por visiones de la muerte de Padmé, cayó al Lado Oscuro y se transformó en Darth Vader. Décadas más tarde, su amor por su hijo Luke despertó la última chispa de luz en su interior, llevándolo a redimirse al destruir al Emperador y restaurar el equilibrio de la Fuerza.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Tatooine';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Padmé Amidala','Femenino',0,'Reina y senadora de Naboo; figura clave en la caida de la Republica.',
+SELECT 'Padmé Amidala','Femenino',0,'Padmé Amidala fue reina y posteriormente senadora de Naboo, reconocida por su inteligencia política, valentía y firme compromiso con la paz. Desde joven demostró liderazgo durante la invasión de su planeta, enfrentándose a la Federación de Comercio y defendiendo la soberanía de su pueblo. Su carrera política la convirtió en una figura clave del Senado Galáctico durante los últimos años de la República.
+
+A pesar de su posición pública, vivió un romance secreto con Anakin Skywalker, desafiando las normas Jedi. Padmé luchó incansablemente contra la corrupción y el avance del autoritarismo, pero fue testigo impotente del nacimiento del Imperio. Su muerte simbolizó la caída definitiva de la vieja República, aunque su legado sobrevivió a través de sus hijos, Luke y Leia.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Naboo';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Obi-Wan Kenobi','Masculino',1,'Jedi maestro; mentor de Anakin y luego de Luke.',
+SELECT 'Obi-Wan Kenobi','Masculino',1,'Obi-Wan Kenobi fue uno de los Jedi más respetados de su generación, símbolo de disciplina, sabiduría y lealtad a la Orden. Como aprendiz de Qui-Gon Jinn aprendió a confiar en la Fuerza más que en la política, y tras la muerte de su maestro asumió la responsabilidad de entrenar a Anakin Skywalker. Su relación con Anakin fue compleja: mezcla de hermandad, orgullo y tragedia.
+
+Tras la caída de la República, Obi-Wan sobrevivió al exterminio Jedi y se exilió en Tatooine para proteger al joven Luke Skywalker. Años más tarde regresó a la lucha contra el Imperio, guiando a la nueva generación. Su sacrificio frente a Darth Vader permitió a Luke continuar su camino y aseguró que la esperanza Jedi no desapareciera.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Coruscant';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Qui-Gon Jinn','Masculino',1,'Jedi que descubre a Anakin y desafia al Consejo.',
+SELECT 'Qui-Gon Jinn','Masculino',1,'Qui-Gon Jinn fue un Maestro Jedi independiente y profundamente espiritual, conocido por seguir la voluntad de la Fuerza incluso cuando entraba en conflicto con el Consejo Jedi. Durante la crisis de Naboo, fue enviado junto a su aprendiz Obi-Wan Kenobi para resolver un conflicto diplomático que terminó revelando el regreso de los Sith. En Tatooine descubrió a Anakin Skywalker, un niño esclavo con una conexión sin precedentes con la Fuerza, a quien creyó el Elegido destinado a traer equilibrio.
+
+A pesar de la oposición del Consejo, Qui-Gon defendió su decisión de entrenar a Anakin, confiando más en la intuición que en la política Jedi. Su enfrentamiento con Darth Maul marcó el primer duelo abierto entre Jedi y Sith en milenios. Aunque cayó en combate, su legado perduró a través de Obi-Wan y del destino de Anakin. Qui-Gon fue uno de los primeros Jedi en aprender a conservar su conciencia tras la muerte, guiando a sus aliados desde la Fuerza y demostrando una comprensión más profunda del equilibrio espiritual.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Coruscant';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Sheev Palpatine','Masculino',1,'Senador de Naboo; en secreto Darth Sidious; funda el Imperio.',
+SELECT 'Sheev Palpatine','Masculino',1,'Sheev Palpatine, también conocido como Darth Sidious, fue el arquitecto secreto de la caída de la República y el nacimiento del Imperio Galáctico. Maestro de manipulación política y del Lado Oscuro, ascendió al poder prometiendo orden y estabilidad mientras dirigía en secreto ambos bandos de las Guerras Clon.
+
+Su habilidad para explotar el miedo y la ambición le permitió corromper a Anakin Skywalker y destruir la Orden Jedi. Como Emperador gobernó mediante el terror, convencido de que la dominación absoluta era el destino natural de la galaxia. Su caída a manos de Darth Vader representó el colapso del régimen que él mismo había construido.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Naboo';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Yoda','Masculino',1,'Gran Maestro Jedi; entrena a Luke en Dagobah.',
+SELECT 'Yoda','Masculino',1,'Yoda fue uno de los Jedi más sabios y antiguos de la historia galáctica. Durante siglos sirvió como maestro y guía del Consejo Jedi, entrenando generaciones enteras de caballeros. Su profundo entendimiento de la Fuerza lo convirtió en una figura espiritual más que militar, aunque demostró ser un guerrero formidable cuando fue necesario.
+
+Tras la derrota de los Jedi, se exilió en Dagobah, donde aguardó el surgimiento de una nueva esperanza. Allí entrenó a Luke Skywalker, transmitiéndole las enseñanzas necesarias para enfrentar a los Sith. Su muerte fue pacífica, transformándose en uno con la Fuerza y dejando un legado de equilibrio y sabiduría.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Desconocida' AND p.nombre='Dagobah';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
 SELECT 'Darth Vader', 'Masculino', TRUE,
-       'Antiguo Jedi Anakin Skywalker, caido al Lado Oscuro y convertido en el ejecutor del Imperio Galactico.',
+       'Darth Vader fue el ejecutor del Imperio Galáctico y uno de los Sith más temidos de la historia. Antiguamente Anakin Skywalker, cayó al Lado Oscuro por miedo a perder a quienes amaba. Su transformación física y espiritual lo convirtió en una figura trágica, atrapada entre su pasado y su lealtad al Emperador.
+
+Durante décadas persiguió a los Jedi sobrevivientes y sofocó la Rebelión. Sin embargo, su encuentro con su hijo Luke despertó recuerdos enterrados de su antigua identidad. En su acto final de redención, destruyó a Palpatine y salvó a Luke, restaurando el equilibrio que había estado destinado a traer.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre = 'Humano'
@@ -118,37 +132,49 @@ WHERE e.nombre = 'Humano'
 LIMIT 1;
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Luke Skywalker','Masculino',1,'Hijo de Anakin; heroe rebelde y Jedi.',
+SELECT 'Luke Skywalker','Masculino',1,'Luke Skywalker creció como granjero en Tatooine sin conocer su verdadero linaje. Su vida cambió cuando se unió a la Rebelión y descubrió su conexión con la Fuerza. Bajo la guía de Obi-Wan y Yoda, emprendió el camino Jedi con valentía e idealismo.
+
+A diferencia de los Jedi del pasado, Luke creyó en la posibilidad de redención. Su fe en la bondad de su padre fue clave para derrotar al Emperador. Luke simboliza la esperanza renovada de la galaxia y el renacimiento del legado Jedi.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Tatooine';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Leia Organa','Femenino',1,'Lider rebelde; hermana de Luke.',
+SELECT 'Leia Organa','Femenino',1,'Leia Organa fue princesa de Alderaan, líder rebelde y estratega política. Adoptada por la realeza, combinó diplomacia y combate en su lucha contra el Imperio. Su inteligencia y determinación la convirtieron en uno de los pilares de la Rebelión.
+
+Sin saberlo durante gran parte de su vida, compartía la herencia Jedi de su hermano Luke. Su liderazgo ayudó a consolidar la victoria rebelde y a sentar las bases de una nueva era de libertad galáctica.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Alderaan';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Han Solo','Masculino',0,'Contrabandista; capitan del Halcon Milenario; aliado clave rebelde.',
+SELECT 'Han Solo','Masculino',0,'Han Solo fue un contrabandista convertido en héroe rebelde. Piloto del Halcón Milenario, vivía guiado por el instinto y el beneficio personal hasta que su encuentro con Luke y Leia transformó sus prioridades. Bajo su actitud cínica se escondía una profunda lealtad hacia sus amigos.
+
+Su valentía en combate y su habilidad como piloto fueron cruciales para la derrota del Imperio. Han representa al hombre común que, sin poderes místicos, elige luchar por algo más grande que sí mismo.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Humano' AND p.nombre='Coruscant';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'Chewbacca','Masculino',0,'Copiloto wookiee del Halcon Milenario.',
+SELECT 'Chewbacca','Masculino',0,'Chewbacca es un guerrero wookiee del planeta Kashyyyk y uno de los aliados más fieles de la Alianza Rebelde. Alto, fuerte y feroz en combate, posee un fuerte sentido del honor y la lealtad. Durante las Guerras Clon ayudó a proteger a los Jedi, colaborando especialmente con Yoda. Su cultura wookiee valora profundamente los lazos de familia y deuda de honor, principios que definen muchas de sus acciones.
+
+Años después se convirtió en el copiloto del Halcón Milenario junto a Han Solo, formando una de las asociaciones más icónicas de la galaxia. Chewbacca participó en múltiples operaciones clave contra el Imperio, desde la destrucción de la Estrella de la Muerte hasta la batalla de Endor. Aunque su lenguaje consiste en rugidos incomprensibles para la mayoría, su personalidad expresa calidez, humor y una profunda humanidad que lo convierten en el corazón emocional del grupo rebelde.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Wookiee' AND p.nombre='Endor';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'C-3PO','No especificado',0,'Droide de protocolo.',
+SELECT 'C-3PO','No especificado',0,'C-3PO es un droide de protocolo diseñado para la diplomacia, la etiqueta y la traducción de millones de formas de comunicación. Construido por el joven Anakin Skywalker en Tatooine, su existencia está ligada a los eventos centrales de la saga galáctica. Nervioso, formal y obsesionado con las normas, suele encontrarse en medio del peligro sin quererlo, sirviendo como contrapunto cómico y observador involuntario de la historia.
+
+A lo largo de décadas sirvió a la realeza de Naboo, a senadores y finalmente a la Alianza Rebelde. Junto a R2-D2 se convirtió en testigo constante del ascenso del Imperio y su caída. Aunque no es un combatiente, su conocimiento lingüístico y su capacidad de mediación salvaron vidas en más de una ocasión. Su perspectiva única, mezcla de miedo constante y lealtad inquebrantable, ofrece una mirada humana —aunque mecánica— sobre la guerra galáctica.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Droide' AND p.nombre='Tatooine';
 
 INSERT INTO personajes (nombre, genero, sensible_a_la_fuerza, biografia, id_especie, id_planeta_origen)
-SELECT 'R2-D2','No especificado',0,'Droide astromecanico.',
+SELECT 'R2-D2','No especificado',0,'R2-D2 es un droide astromecánico leal, ingenioso y sorprendentemente valiente que participó en algunos de los eventos más importantes de la historia galáctica. Originalmente al servicio de la reina Amidala de Naboo, demostró una capacidad extraordinaria para improvisar bajo presión. A lo largo de las Guerras Clon acompañó a Anakin Skywalker en innumerables misiones, desarrollando con él un vínculo de confianza poco común entre humano y máquina.
+
+Tras la caída de la República, R2-D2 conservó información crítica que conectaba el pasado Jedi con la nueva generación de héroes. Décadas más tarde transportó los planos de la Estrella de la Muerte, iniciando la cadena de eventos que permitiría su destrucción. A diferencia de muchos droides, nunca fue sometido a un borrado completo de memoria, lo que lo convirtió en uno de los pocos testigos continuos del ascenso y caída del Imperio. Su valentía silenciosa y su ingenio técnico fueron esenciales para la victoria de la Rebelión.',
        e.id_especie, p.id_planeta
 FROM especies e, planetas p
 WHERE e.nombre='Droide' AND p.nombre='Naboo';
@@ -167,7 +193,10 @@ VALUES
 ('Ian','McDiarmid','1944-08-11','Britanico','Masculino','https://benjafag.github.io/starwars-assets/Actores/mcdiarmid.jpg'),
 ('Frank','Oz','1944-05-25','Estadounidense','Masculino','https://benjafag.github.io/starwars-assets/Actores/oz.jpg'),
 ('Alec','Guinness','1914-04-02','Britanico','Masculino','https://benjafag.github.io/starwars-assets/Actores/guinness.jpg'),
-('David', 'Prowse', '1935-07-01', 'Britanico', 'Masculino','https://benjafag.github.io/starwars-assets/Actores/prowse.jpg');
+('David', 'Prowse', '1935-07-01', 'Britanico', 'Masculino','https://benjafag.github.io/starwars-assets/Actores/prowse.jpg'),
+('Kenny', 'Baker', '1934-08-24', 'Britanica', 'Masculino', 'https://benjafag.github.io/starwars-assets/Actores/baker.jpg'),
+('Peter', 'Mayhew', '1944-05-19', 'Britanica', 'Masculino', 'https://benjafag.github.io/starwars-assets/Actores/mayhew.jpg'),
+('Anthony', 'Daniels', '1946-02-21', 'Britanica', 'Masculino', 'https://benjafag.github.io/starwars-assets/Actores/daniels.jpg');
 
 
 INSERT INTO facciones (nombre, tipo, periodo_existencia, id_lider, logo)
@@ -188,6 +217,227 @@ FROM personajes p WHERE p.nombre='Sheev Palpatine';
 
 INSERT INTO facciones (nombre, tipo, periodo_existencia, id_lider, logo)
 VALUES ('Alianza Rebelde','Militar','0 BBY - 4 ABY', NULL,'https://benjafag.github.io/starwars-assets/Facciones/rebel.svg');
+
+-- EP I
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 60, 'Jedi', 193, NULL, 'Muerto',
+       'Maestro Jedi que descubre a Anakin y cree en la profecia del Elegido.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/quigon.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Neeson'
+  AND f.nombre='Orden Jedi'
+  AND per.nombre='Qui-Gon Jinn'
+  AND pel.episodio=1
+LIMIT 1;
+
+-- EP I
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 0, NULL, 171, NULL, 'Vivo',
+       'Prototipo construido por Anakin en Tatooine.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po1.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=1
+LIMIT 1;
+
+-- EP II
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 10, NULL, 171, NULL, 'Vivo',
+       'Droide protocolar al servicio de Padmé Amidala.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po2.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=2
+LIMIT 1;
+
+-- EP III
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 13, NULL, 171, NULL, 'Vivo',
+       'Testigo de la caida de la Republica.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po3.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=3
+LIMIT 1;
+
+-- EP IV
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 32, NULL, 171, NULL, 'Vivo',
+       'Droide que ayuda a la Rebelion.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po4.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=4
+LIMIT 1;
+
+-- EP V
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 35, NULL, 171, NULL, 'Vivo',
+       'Acompana a Leia y Han durante la huida del Imperio.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po5.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=5
+LIMIT 1;
+
+-- EP VI
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 36, NULL, 171, NULL, 'Vivo',
+       'Participa en la victoria final contra el Imperio.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/c3po6.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Daniels'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='C-3PO'
+  AND pel.episodio=6
+LIMIT 1;
+
+-- EP I
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 0, NULL, 96, NULL, 'Vivo',
+       'Droide astromecanico al servicio de Naboo.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/r2d21.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=1
+LIMIT 1;
+
+-- EP II
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 10, NULL, 96, NULL, 'Vivo',
+       'Acompana a Anakin y Padmé durante la crisis separatista.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/r2d22.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=2
+LIMIT 1;
+
+-- EP III
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 13, NULL, 96, NULL, 'Vivo',
+       'Sobrevive al ascenso del Imperio junto a Bail Organa.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/r2d23.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=3
+LIMIT 1;
+
+-- EP IV
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 32, NULL, 96, NULL, 'Vivo',
+       'Transporta los planos de la Estrella de la Muerte.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/r2d24.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=4
+LIMIT 1;
+
+-- EP V
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 35, NULL, 96, NULL, 'Vivo',
+       'Acompana a Luke en su entrenamiento Jedi.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula,'https://benjafag.github.io/starwars-assets/Apariciones/r2d25.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=5
+LIMIT 1;
+
+-- EP VI
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 36, NULL, 96, NULL, 'Vivo',
+       'Participa en la batalla final contra el Imperio.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/r2d26.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Baker'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='R2-D2'
+  AND pel.episodio=6
+LIMIT 1;
+
+-- EP III
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Secundario', NULL, 200, NULL, 228, NULL, 'Vivo',
+       'Guerrero wookiee que ayuda a Yoda a escapar.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/chew3.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Mayhew'
+  AND f.nombre='Republica Galactica'
+  AND per.nombre='Chewbacca'
+  AND pel.episodio=3
+LIMIT 1;
+
+-- EP IV
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Protagonista', NULL, 210, NULL, 228, NULL, 'Vivo',
+       'Copiloto del Halcon Milenario y heroe rebelde.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/chew4.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Mayhew'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='Chewbacca'
+  AND pel.episodio=4
+LIMIT 1;
+
+-- EP V
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Protagonista', NULL, 213, NULL, 228, NULL, 'Vivo',
+       'Ayuda a escapar del Imperio junto a Han y Leia.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/chew5.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Mayhew'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='Chewbacca'
+  AND pel.episodio=5
+LIMIT 1;
+
+-- EP VI
+INSERT INTO apariciones
+(rol, alias, edad, rango, altura, peso, estado, descripcion, id_actor, id_faccion, id_personaje, id_pelicula, foto)
+SELECT 'Protagonista', NULL, 214, NULL, 228, NULL, 'Vivo',
+       'Lidera la lucha junto a los Ewoks en Endor.',
+       a.id_actor, f.id_faccion, per.id_personaje, pel.id_pelicula, 'https://benjafag.github.io/starwars-assets/Apariciones/chew6.jpg'
+FROM actores a, facciones f, personajes per, peliculas pel
+WHERE a.apellido='Mayhew'
+  AND f.nombre='Alianza Rebelde'
+  AND per.nombre='Chewbacca'
+  AND pel.episodio=6
+LIMIT 1;
 
 
 -- EP I

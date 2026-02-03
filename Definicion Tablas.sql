@@ -58,7 +58,7 @@ create table personajes (
     nombre varchar(50) not null,
     genero varchar(20),
     sensible_a_la_fuerza bool not null,
-    biografia varchar(150) not null,
+    biografia text not null,
     id_especie int not null,
     id_planeta_origen int not null,
     primary key (id_personaje),
@@ -93,7 +93,6 @@ create table facciones (
 );
 
 create table apariciones (
-	id_aparicion int auto_increment,
     rol enum ('Protagonista','Secundario','Cameo'),
     alias varchar(25),
     edad int not null,
@@ -107,7 +106,7 @@ create table apariciones (
     id_faccion int,
     id_personaje int not null,
     id_pelicula int not null,
-    primary key (id_aparicion),
+    primary key (id_personaje, id_pelicula),
     foreign key (id_actor) references actores(id_actor),
     foreign key (id_faccion) references facciones(id_faccion),
     foreign key (id_personaje) references personajes(id_personaje),
