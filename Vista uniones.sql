@@ -6,5 +6,4 @@ union select id_pelicula as id, titulo, poster as foto, 'pelicula' as categoria 
 
 select * from uniones; 
 
-drop view uniones;
-drop database starwars;
+-- drop view uniones;

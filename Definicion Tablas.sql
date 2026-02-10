@@ -9,6 +9,7 @@ create table actores (
     nacionalidad varchar(25) not null,
     genero enum('Masculino','Femenino','No binario','No especificado') not null,
     foto varchar(100),
+    biografia text,
     primary key (id_actor)    
 );
 
